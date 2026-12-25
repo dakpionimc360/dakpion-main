@@ -353,7 +353,7 @@ function valid_media_path(string $v): bool
 {
     if ($v === '') return true;
     // Screenshots and client logos shipped with the code
-    if (preg_match('~^assets/images/(work|clients)/[\w.-]+$~', $v)) return is_file(ROOT_DIR . '/' . $v);
+    if (preg_match('~^assets/(images/(work|clients)|media)/[\w.-]+$~', $v)) return is_file(ROOT_DIR . '/' . $v);
     if (!preg_match('~^uploads/[\w.-]+$~', $v)) return false;
     $st = db()->prepare('SELECT 1 FROM media WHERE path = ?');
     $st->execute([$v]);
@@ -387,7 +387,7 @@ function collect_fields(array $fields, string $prefix = 'f'): array
                 if ($type === 'check') $v = $v === '1' ? '1' : '';
                 if ($type === 'select' && $v !== '' && !isset($def['options'][$v])) $v = '';
                 if ($type === 'email' && $v !== '' && !filter_var($v, FILTER_VALIDATE_EMAIL)) throw new RuntimeException($def['label'] . ': email ta thik na.');
-                if ($type === 'url' && $v !== '' && !preg_match('~^https?://~i', $v)) $v = 'https://' . $v;
+                if ($type === 'url' && $v !== '' && !preg_match('~^(https?://|assets/media/[\w.-]+$)~i', $v)) $v = 'https://' . $v;
                 if ($type === 'number' && $v !== '' && !is_numeric($v)) throw new RuntimeException($def['label'] . ': shudhu number din.');
                 $out[$name] = $v;
             }

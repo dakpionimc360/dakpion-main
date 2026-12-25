@@ -27,6 +27,7 @@ const WORK_CATEGORIES = [
 const PROJECT_TYPES = [
     'ecommerce' => 'Ecommerce', 'health' => 'Healthcare', 'doctor' => 'Doctor', 'services' => 'Business',
     'blog' => 'News & Blog', 'app' => 'Mobile App', 'other' => 'Other',
+    'motion' => 'Motion Graphics', 'animation' => 'Animation', 'cgi' => 'CGI Animation', 'design' => 'Graphic Design',
 ];
 
 /*
@@ -37,10 +38,14 @@ const PROJECT_TYPES = [
 const WORK_SECTIONS = [
     'web-development'   => ['label' => 'Web Development', 'types' => ['ecommerce', 'health', 'doctor', 'services', 'blog', 'other'], 'always' => true],
     'mobile-app'        => ['label' => 'Mobile App', 'types' => ['app'], 'always' => true],
-    'video-editing'     => ['label' => 'Video Editing', 'cats' => ['production'], 'always' => true],
-    'graphic-design'    => ['label' => 'Graphic Design', 'cats' => ['branding'], 'always' => true],
+    'video-editing'     => ['label' => 'Video Editing', 'types' => ['motion', 'animation', 'cgi'], 'cats' => ['production'], 'always' => true],
+    'graphic-design'    => ['label' => 'Graphic Design', 'types' => ['design'], 'cats' => ['branding'], 'always' => true],
     'digital-marketing' => ['label' => 'Digital Marketing', 'cats' => ['digital', 'performance'], 'always' => true],
     'brand-activation'  => ['label' => 'Activation', 'cats' => ['activation', 'integrated']],
+    // Kinds of video, shown under Video Editing
+    'motion-graphics' => ['label' => 'Motion Graphics', 'types' => ['motion'], 'parent' => 'video-editing'],
+    'animation'       => ['label' => 'Animation', 'types' => ['animation'], 'parent' => 'video-editing'],
+    'cgi-animation'   => ['label' => 'CGI Animation', 'types' => ['cgi'], 'parent' => 'video-editing'],
     // Kinds of website, shown under Web Development
     'ecommerce-website'  => ['label' => 'Ecommerce', 'types' => ['ecommerce'], 'parent' => 'web-development'],
     'healthcare-website' => ['label' => 'Healthcare', 'types' => ['health'], 'parent' => 'web-development'],
