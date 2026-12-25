@@ -144,7 +144,7 @@ if ($crew): ?>
     </div>
   </div>
   <div class="tm" data-reveal><?php for ($k = 0; $k < 2; $k++): ?><div class="tm-track"<?= $k ? ' aria-hidden="true"' : '' ?>><?php foreach ($quotes as $q): ?><figure class="quote"><div class="qm">“</div><blockquote><?= e($q['quote']) ?></blockquote><figcaption class="by"><span class="av"><?= $q['photo'] ? '<img src="' . e(media_url($q['photo'])) . '" alt="" loading="lazy">' : e($q['initials'] ?: initials($q['name'])) ?></span><div><b><?= e($q['name']) ?></b><span><?= e($q['role']) ?></span></div></figcaption></figure><?php endforeach; ?></div><?php endfor; ?></div>
-  <?php note('Client names, quotes and campaign figures are placeholders — to be replaced with verified case studies.'); ?>
+  <?php if (in_array('Client name', array_column($quotes, 'name'), true)) note('Client names, quotes and campaign figures are placeholders — to be replaced with verified case studies.'); ?>
 </section>
 <?php endif; ?>
 

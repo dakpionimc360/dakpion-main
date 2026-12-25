@@ -155,6 +155,18 @@ function migrate(PDO $pdo): void
         }
         $pdo->commit();
     }
+    if (!in_array('_v6', $flags, true)) {
+        // Real client reviews replace the demo quotes. The demos are only hidden, and an edited one stays visible.
+        require_once __DIR__ . '/seed.php';
+        $pdo->beginTransaction();
+        if ($pdo->exec("INSERT OR IGNORE INTO settings (key, value) VALUES ('_v6', '1')")) {
+            $hide = $pdo->prepare('UPDATE c_testimonials SET active = 0 WHERE quote = ?');
+            foreach (SEED_COLLECTIONS['testimonials'] as $q) $hide->execute([$q['quote']]);
+            $sort = (int)$pdo->query('SELECT MAX(sort) FROM c_testimonials')->fetchColumn();
+            foreach (require __DIR__ . '/client-reviews.php' as $q) insert_row($pdo, 'c_testimonials', $q + ['sort' => ++$sort]);
+        }
+        $pdo->commit();
+    }
 }
 
 function insert_row(PDO $pdo, string $table, array $row): int
