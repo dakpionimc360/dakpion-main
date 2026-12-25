@@ -62,7 +62,11 @@ page_start('home');
       <a class="svc" href="<?= url('services') ?>#<?= e($s['slug']) ?>" data-cursor="Explore">
         <span class="go"><?= icon('arrow-ur') ?></span>
         <span class="n"><?= sprintf('%02d', $i + 1) ?></span>
+<?php if ($art = card_art('svc-' . $s['slug'])): ?>
+        <div class="art"><img src="<?= $art ?>" alt="" loading="lazy"><span class="ic"><?= icon($s['icon'] ?: 'target') ?></span></div>
+<?php else: ?>
         <span class="ic"><?= icon($s['icon'] ?: 'target') ?></span>
+<?php endif; ?>
         <h3><?= e($s['name']) ?></h3>
         <p><?= e($s['short']) ?></p>
         <div class="tags"><?php foreach (tags($s['tags']) as $tg): ?><span class="tag"><?= e($tg) ?></span><?php endforeach; ?></div>
@@ -108,7 +112,7 @@ page_start('home');
 <?php foreach ($process as $i => $st): ?>
       <div class="stack-card" style="--i:<?= $i ?>">
         <span class="sn"><?= sprintf('%02d', $i + 1) ?></span>
-        <h3><?= e($st['title']) ?></h3>
+        <div><h3><?= e($st['title']) ?></h3><?php if ($art = card_art('process-' . slugify((string)$st['title']))): ?><img class="stack-art" src="<?= $art ?>" alt="" loading="lazy"><?php endif; ?></div>
         <div><p><?= e($st['text']) ?></p><div class="tags"><?php foreach (tags($st['tags']) as $tg): ?><span class="tag"><?= e($tg) ?></span><?php endforeach; ?></div></div>
       </div>
 <?php endforeach; ?>

@@ -272,6 +272,13 @@ function team_grid(array $members, bool $join = false, bool $slider = false): vo
     echo $slider ? '</div></div>' : '</div>';
 }
 
+/** Illustration for a home card, if one ships for it (assets/images/cards/<name>.svg). */
+function card_art(string $name): string
+{
+    $path = 'assets/images/cards/' . $name . '.svg';
+    return preg_match('~^[a-z0-9-]+$~', $name) && is_file(ROOT_DIR . '/' . $path) ? asset($path) : '';
+}
+
 function thumb(array $p): string
 {
     $img = $p['image'] ? '<img src="' . e(media_url($p['image'])) . '" alt="" loading="lazy">' : '';
