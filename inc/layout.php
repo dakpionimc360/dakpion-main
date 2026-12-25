@@ -275,8 +275,10 @@ function team_grid(array $members, bool $join = false, bool $slider = false): vo
 function thumb(array $p): string
 {
     $img = $p['image'] ? '<img src="' . e(media_url($p['image'])) . '" alt="" loading="lazy">' : '';
+    // A website screenshot with no result number: no dark overlay over it
+    $shot = $img && !$p['kpi'] ? ' thumb--shot' : '';
     return sprintf('<div class="thumb thumb--%s%s">%s<div class="tt"><span>%s</span></div><div class="kb"><b>%s</b><small>%s</small></div></div>',
-        e($p['theme'] ?: '1'), $img ? ' thumb--img' : '', $img, e($p['industry']), e($p['kpi']), e($p['kpi_label']));
+        e($p['theme'] ?: '1'), $img ? ' thumb--img' . $shot : '', $img, e($p['industry']), e($p['kpi']), e($p['kpi_label']));
 }
 
 function post_card(array $p, bool $big = false): string

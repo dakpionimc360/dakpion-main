@@ -127,6 +127,19 @@ function migrate(PDO $pdo): void
         }
         $pdo->exec("INSERT OR IGNORE INTO settings (key, value) VALUES ('_v3', '1')");
     }
+    if (!in_array('_v4', $flags, true)) {
+        // Real websites and apps replace the demo projects. The demos are only hidden, and an edited one stays visible.
+        require_once __DIR__ . '/seed.php';
+        $pdo->beginTransaction();
+        // The flag goes in first: a second visitor arriving at the same moment inserts nothing.
+        if ($pdo->exec("INSERT OR IGNORE INTO settings (key, value) VALUES ('_v4', '1')")) {
+            $hide = $pdo->prepare('UPDATE c_projects SET active = 0 WHERE title = ? AND summary = ?');
+            foreach (SEED_COLLECTIONS['projects'] as $p) $hide->execute([$p['title'], $p['summary']]);
+            $sort = (int)$pdo->query('SELECT MAX(sort) FROM c_projects')->fetchColumn();
+            foreach (require __DIR__ . '/work-projects.php' as $p) insert_row($pdo, 'c_projects', $p + ['sort' => ++$sort]);
+        }
+        $pdo->commit();
+    }
 }
 
 function insert_row(PDO $pdo, string $table, array $row): int

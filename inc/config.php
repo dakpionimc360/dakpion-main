@@ -24,6 +24,11 @@ const WORK_CATEGORIES = [
     'performance' => 'Performance', 'production' => 'Production', 'activation' => 'Activation',
 ];
 
+const PROJECT_TYPES = [
+    'ecommerce' => 'Ecommerce', 'health' => 'Healthcare', 'doctor' => 'Doctor', 'services' => 'Business',
+    'blog' => 'News & Blog', 'app' => 'Mobile App', 'other' => 'Other',
+];
+
 const SETTINGS = [
     'contact' => ['label' => 'Contact info', 'fields' => [
         'email'         => ['label' => 'Email', 'type' => 'email'],
@@ -115,10 +120,11 @@ const COLLECTIONS = [
         'kpi'      => ['label' => 'Result — big number', 'type' => 'text', 'help' => 'Jemon +212%'],
         'kpi_label'=> ['label' => 'Result — what it means', 'type' => 'text'],
         'tags'     => ['label' => 'Tags', 'type' => 'tags'],
+        'type'     => ['label' => 'Website / app type (Work page filter)', 'type' => 'select', 'options' => PROJECT_TYPES],
         'cats'     => ['label' => 'Filter categories', 'type' => 'multi', 'options' => WORK_CATEGORIES],
         'image'    => ['label' => 'Cover image (landscape)', 'type' => 'image'],
         'theme'    => ['label' => 'Colour style (chobi na thakle)', 'type' => 'select', 'options' => ['1' => 'Lime', '2' => 'Grey', '3' => 'Paper', '4' => 'Dark', '5' => 'Soft lime', '6' => 'White']],
-        'video'    => ['label' => 'Video / case link', 'type' => 'url', 'help' => 'Dile card e click korle eta khulbe'],
+        'video'    => ['label' => 'Website / video link', 'type' => 'url', 'help' => 'Dile card e click korle eta khulbe'],
         'featured' => ['label' => 'Home page e dekhabe (max 5)', 'type' => 'check'],
     ]],
     'team' => ['label' => 'Team', 'singular' => 'Member', 'list' => ['photo', 'role', 'name', 'home'], 'fields' => [
