@@ -921,7 +921,7 @@ body:has(.site-header.is-scrolled:not(.is-hidden)) .wk-bar { top:88px; }
 html:has(.wk-view[open]) { overflow:hidden; }
 @keyframes wk-in { from { opacity:0; } }
 @keyframes wk-up { from { opacity:0; transform:translateY(22px) scale(.97); } }
-@media (max-width:900px) { .wk-grid { columns:2; } .wk-view { padding-inline:10px; } .wk-nav { top:auto; bottom:110px; } }
+@media (max-width:900px) { .wk-grid { columns:2; } .wk-view { padding-inline:10px; } .wk-nav { top:12px; } .wk-prev { left:14px; } .wk-next { left:72px; right:auto; } }
 @media (max-width:640px) { .wk-bar { margin-inline:-6px; max-width:calc(100% + 12px); } .wk-tabs, .wk-sub { align-self:stretch; } .wk-play { width:34px; height:34px; left:8px; bottom:8px; } .wk-play::after { left:13px; top:11px; border-left-width:10px; border-top-width:6px; border-bottom-width:6px; } .wk-cap > span { font-size:12px; } .wk-view figcaption div { min-width:100%; } }
 @media (prefers-reduced-motion:reduce) { .js .wk { opacity:1; transform:none; transition:none; } .wk-pill, .wk-media { transition:none; } .wk-view[open], .wk-stage { animation:none; } }
 /* all section tabs fit on a laptop screen */
