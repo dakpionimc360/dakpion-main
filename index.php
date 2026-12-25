@@ -84,18 +84,17 @@ page_start('home');
       <div><div class="label" data-reveal>Selected work</div><h2 data-split><?= heading(t('home', 'work_title')) ?></h2></div>
       <a href="<?= url('portfolio') ?>" class="btn btn--line" data-reveal>All work <?= icon('arrow-ur') ?></a>
     </div>
-  </div>
-  <!-- One endless row per project: the name, a window into the work, its field -->
-  <div class="reel" data-cursor="View">
-    <div class="reel-tilt">
-<?php foreach ($featured as $p): $site = safe_url($p['video']); ?>
-      <a class="reel-row" href="<?= e($site ?: url('portfolio')) ?>"<?= $site ? ' target="_blank" rel="noopener"' : '' ?> aria-label="<?= e($p['title']) ?>">
-        <span class="reel-track" aria-hidden="true">
-<?php for ($n = 0; $n < 6; $n++): ?>
-          <span class="reel-item"><b><?= e($p['title']) ?></b><?php if ($p['image']): ?><i><img src="<?= e(media_url($p['image'])) ?>" alt="" loading="lazy"></i><?php endif; ?><small><?= e($p['industry'] ?: $p['kind']) ?></small><u>✺</u></span>
-<?php endfor; ?>
-        </span>
-      </a>
+    <div class="spot">
+<?php foreach ($featured as $n => $p): $site = safe_url($p['video']); $field = implode(', ', array_filter([$p['industry'], $p['kind']])); ?>
+      <article class="spot-p<?= $n ? '' : ' on' ?>">
+        <button type="button" class="spot-tab" aria-expanded="<?= $n ? 'false' : 'true' ?>"><span><?= e($p['title']) ?></span></button>
+        <a class="spot-shot" href="<?= e($site ?: url('portfolio')) ?>"<?= $site ? ' target="_blank" rel="noopener"' : '' ?> tabindex="-1" aria-hidden="true"><?php if ($p['image']): ?><img src="<?= e(media_url($p['image'])) ?>" alt="" loading="lazy"><?php endif; ?></a>
+        <div class="spot-info">
+          <div><h3><?= e($p['title']) ?></h3><p><?= e($field) ?></p></div>
+          <a class="btn btn--lime" href="<?= e($site ?: url('portfolio')) ?>"<?= $site ? ' target="_blank" rel="noopener"' : '' ?>><?= $site ? 'Visit website' : 'View work' ?> <?= icon('arrow-ur') ?></a>
+        </div>
+        <i class="spot-bar"></i>
+      </article>
 <?php endforeach; ?>
     </div>
   </div>
