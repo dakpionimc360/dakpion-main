@@ -733,10 +733,36 @@ p { margin:0 0 1em; }
 .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 .form-error { margin:0 0 16px; padding:12px 16px; border-radius:14px; background:#FDECEA; color:#9B2C1F; font-size:14.5px; }
 .form-error[hidden] { display:none; }
-.wa-float { position:fixed; right:20px; bottom:20px; z-index:70; display:flex; align-items:center; gap:8px; padding:12px 18px 12px 14px; border-radius:var(--r-full); background:#25D366; color:#fff; font-weight:600; font-size:14.5px; box-shadow:0 12px 30px rgba(37,211,102,.35); transition:transform .4s var(--ease); }
-.wa-float:hover { transform:translateY(-3px); }
-.wa-float .icon { width:22px; height:22px; }
-@media (max-width:640px) { .wa-float span { display:none; } .wa-float { padding:14px; right:14px; bottom:14px; } }
+/* Floating WhatsApp: turning text ring, ripples, a wiggle and a "typing…" bubble */
+.wa-float { position:fixed; right:14px; bottom:14px; z-index:70; width:104px; height:104px; display:grid; place-items:center; }
+.wa-float > * { grid-area:1 / 1; }
+.wa-ring { width:104px; height:104px; border-radius:50%; background:rgba(255,255,255,.92); box-shadow:0 10px 30px rgba(44,45,47,.16); animation:wa-spin 14s linear infinite; }
+.wa-ring path { fill:none; }
+.wa-ring text { font-family:var(--ff-d); font-weight:700; font-size:10.5px; letter-spacing:.06em; fill:var(--g-900); }
+.wa-dot { position:relative; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; background:#25D366; color:#fff; box-shadow:0 8px 22px rgba(37,211,102,.45); transition:transform .4s var(--ease), background .3s; }
+.wa-dot::before, .wa-dot::after { content:''; position:absolute; inset:0; border-radius:50%; border:2px solid #25D366; animation:wa-ripple 2.4s ease-out infinite; pointer-events:none; }
+.wa-dot::after { animation-delay:1.2s; }
+.wa-dot .icon { width:32px; height:32px; animation:wa-wiggle 4s ease-in-out infinite; }
+.wa-float:hover .wa-dot { transform:scale(1.1); background:var(--g-900); }
+.wa-float:hover .wa-ring { animation-duration:5s; }
+.wa-bubble { position:absolute; right:calc(100% + 10px); top:50%; translate:0 -50%; display:grid; place-items:center; padding:11px 18px; border-radius:20px 20px 4px 20px; background:var(--g-900); color:#fff; white-space:nowrap; transform-origin:right center; pointer-events:none; animation:wa-pop 12s var(--ease) 2s infinite both; }
+.wa-bubble > * { grid-area:1 / 1; font-style:normal; }
+.wa-bubble em { font-size:14px; font-weight:600; animation:wa-text 12s 2s infinite both; }
+.wa-bubble i { display:flex; gap:4px; animation:wa-typing 12s 2s infinite both; }
+.wa-bubble i b { width:7px; height:7px; border-radius:50%; background:var(--lime); animation:wa-bounce .9s ease-in-out infinite; }
+.wa-bubble i b:nth-child(2) { animation-delay:.15s; }
+.wa-bubble i b:nth-child(3) { animation-delay:.3s; }
+.wa-float:hover .wa-bubble, .wa-float:hover .wa-bubble em { animation:none; opacity:1; transform:none; }
+.wa-float:hover .wa-bubble i { animation:none; opacity:0; }
+@keyframes wa-spin { to { transform:rotate(360deg); } }
+@keyframes wa-ripple { from { transform:scale(1); opacity:.8; } to { transform:scale(1.55); opacity:0; } }
+@keyframes wa-wiggle { 0%, 72%, 100% { transform:none; } 76% { transform:rotate(-16deg) scale(1.12); } 80% { transform:rotate(14deg) scale(1.12); } 84% { transform:rotate(-10deg); } 88% { transform:rotate(7deg); } 92% { transform:none; } }
+@keyframes wa-pop { 0%, 46%, 100% { opacity:0; transform:scale(.4); } 4%, 42% { opacity:1; transform:scale(1); } }
+@keyframes wa-typing { 0%, 12% { opacity:1; } 14%, 100% { opacity:0; } }
+@keyframes wa-text { 0%, 12% { opacity:0; } 15%, 100% { opacity:1; } }
+@keyframes wa-bounce { 50% { transform:translateY(-5px); } }
+@media (max-width:640px) { .wa-float { right:8px; bottom:8px; width:84px; height:84px; } .wa-ring { width:84px; height:84px; } .wa-dot { width:52px; height:52px; } .wa-dot .icon { width:26px; height:26px; } .wa-bubble { display:none; } }
+@media (prefers-reduced-motion:reduce) { .wa-float *, .wa-float *::before, .wa-float *::after { animation:none !important; } .wa-dot::before, .wa-dot::after, .wa-bubble { opacity:0; } .wa-float:hover .wa-bubble { opacity:1; } .wa-bubble i { opacity:0; } }
 
 /* ── Offer bar & popup ── */
 .offer-bar { background:var(--g-900); color:#fff; text-align:center; font-size:14px; padding:9px var(--gutter); }

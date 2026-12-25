@@ -170,7 +170,11 @@ function page_end(): void
   </div>
 </footer>
 <?php if ($wa && !is_placeholder($wa)): ?>
-<a class="wa-float" href="<?= e(wa_href($wa)) ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?= icon('wa') ?><span>WhatsApp</span></a>
+<a class="wa-float" href="<?= e(wa_href($wa)) ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="wa-bubble" aria-hidden="true"><i><b></b><b></b><b></b></i><em>Hi! Let’s talk</em></span>
+  <svg class="wa-ring" viewBox="0 0 100 100" aria-hidden="true"><path id="wa-circle" d="M50 9a41 41 0 1 1-.01 0"/><text><textPath href="#wa-circle" textLength="254">CHAT WITH US • WHATSAPP • </textPath></text></svg>
+  <span class="wa-dot"><?= icon('wa') ?></span>
+</a>
 <?php endif;
     popup();
     ?>
