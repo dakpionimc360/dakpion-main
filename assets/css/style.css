@@ -860,3 +860,6 @@ p { margin:0 0 1em; }
 .svc .art .ic .icon { width:21px; height:21px; }
 .stack-art { display:block; width:100%; max-width:300px; aspect-ratio:272/180; margin-top:20px; border-radius:18px; background:var(--white); }
 @media (max-width:980px) { .svc .art { flex:none; height:200px; } .svc .art .ic { margin:0; } }
+/* Work page: second row of pills for kinds of website */
+.filter--sub { margin-top:calc(-1 * clamp(24px, 3.5vw, 44px)); }
+.filter--sub a { padding:8px 14px; font-size:13px; }

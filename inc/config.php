@@ -29,6 +29,27 @@ const PROJECT_TYPES = [
     'blog' => 'News & Blog', 'app' => 'Mobile App', 'other' => 'Other',
 ];
 
+/*
+ * Work page sections, each with its own link: /portfolio/<slug>.
+ * A project is in a section by its website/app type or its filter category.
+ * 'always' = shown in the filter bar even before it has a project.
+ */
+const WORK_SECTIONS = [
+    'web-development'   => ['label' => 'Web Development', 'types' => ['ecommerce', 'health', 'doctor', 'services', 'blog', 'other'], 'always' => true],
+    'mobile-app'        => ['label' => 'Mobile App', 'types' => ['app'], 'always' => true],
+    'video-editing'     => ['label' => 'Video Editing', 'cats' => ['production'], 'always' => true],
+    'graphic-design'    => ['label' => 'Graphic Design', 'cats' => ['branding'], 'always' => true],
+    'digital-marketing' => ['label' => 'Digital Marketing', 'cats' => ['digital', 'performance'], 'always' => true],
+    'brand-activation'  => ['label' => 'Activation', 'cats' => ['activation', 'integrated']],
+    // Kinds of website, shown under Web Development
+    'ecommerce-website'  => ['label' => 'Ecommerce', 'types' => ['ecommerce'], 'parent' => 'web-development'],
+    'healthcare-website' => ['label' => 'Healthcare', 'types' => ['health'], 'parent' => 'web-development'],
+    'doctor-website'     => ['label' => 'Doctor', 'types' => ['doctor'], 'parent' => 'web-development'],
+    'business-website'   => ['label' => 'Business', 'types' => ['services'], 'parent' => 'web-development'],
+    'news-blog-website'  => ['label' => 'News & Blog', 'types' => ['blog'], 'parent' => 'web-development'],
+    'other-websites'     => ['label' => 'Other', 'types' => ['other'], 'parent' => 'web-development'],
+];
+
 const SETTINGS = [
     'contact' => ['label' => 'Contact info', 'fields' => [
         'email'         => ['label' => 'Email', 'type' => 'email'],

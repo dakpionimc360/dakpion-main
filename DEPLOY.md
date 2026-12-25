@@ -59,6 +59,7 @@ rewrite ^/(about|services|industries|portfolio|contact)\.(html|php)$ /$1 permane
 location = /sitemap.xml { rewrite ^ /sitemap.php last; }
 location = /robots.txt  { rewrite ^ /robots.php last; }
 location ~ ^/blog/([A-Za-z0-9-]+)/?$ { rewrite ^/blog/([A-Za-z0-9-]+)/?$ /blog-post.php?slug=$1 last; }
+location ~ ^/portfolio/([a-z0-9-]+)/?$ { rewrite ^/portfolio/([a-z0-9-]+)/?$ /portfolio.php?section=$1 last; }
 location /admin/ { try_files $uri /admin/index.php?$query_string; }
 location / { try_files $uri $uri/ $uri.php?$query_string; }
 ```

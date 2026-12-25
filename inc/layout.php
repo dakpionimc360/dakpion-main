@@ -283,6 +283,13 @@ function card_art(string $name): string
     return preg_match('~^[a-z0-9-]+$~', $name) && is_file(ROOT_DIR . '/' . $path) ? asset($path) : '';
 }
 
+/** Projects that belong to a Work page section. */
+function section_projects(array $projects, array $section): array
+{
+    return array_values(array_filter($projects, fn($p) => in_array($p['type'], $section['types'] ?? [], true)
+        || array_intersect($section['cats'] ?? [], array_map('trim', explode(',', (string)$p['cats'])))));
+}
+
 function thumb(array $p): string
 {
     $img = $p['image'] ? '<img src="' . e(media_url($p['image'])) . '" alt="" loading="lazy">' : '';
