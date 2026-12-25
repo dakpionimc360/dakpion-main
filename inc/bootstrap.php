@@ -140,6 +140,21 @@ function migrate(PDO $pdo): void
         }
         $pdo->commit();
     }
+    if (!in_array('_v5', $flags, true)) {
+        // Client logos shipped with the code. A client already added in the admin is left as it is.
+        $pdo->beginTransaction();
+        if ($pdo->exec("INSERT OR IGNORE INTO settings (key, value) VALUES ('_v5', '1')")) {
+            $has = $pdo->prepare('SELECT COUNT(*) FROM c_clients WHERE lower(name) = lower(?)');
+            $sort = (int)$pdo->query('SELECT MAX(sort) FROM c_clients')->fetchColumn();
+            foreach (['nitol-niloy' => 'Nitol-Niloy', 'transcom' => 'Transcom Distribution', 'servier' => 'Servier', 'sajeeb' => 'Sajeeb',
+                'shezan' => 'Shezan', 'dairyland' => 'Dairyland', 'lassee' => 'Lassee', 'adi-krishi' => 'ADI Krishi', 'nurplaza' => 'NurPlaza',
+                'health-story' => 'Health Story', 'susthomon' => 'SusthoMon', 'dar-al-sadaf' => 'Dar Al Sadaf'] as $file => $name) {
+                $has->execute([$name]);
+                if (!$has->fetchColumn()) insert_row($pdo, 'c_clients', ['name' => $name, 'logo' => "assets/images/clients/$file.webp", 'sort' => ++$sort]);
+            }
+        }
+        $pdo->commit();
+    }
 }
 
 function insert_row(PDO $pdo, string $table, array $row): int

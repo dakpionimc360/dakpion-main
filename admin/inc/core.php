@@ -352,8 +352,8 @@ function render_field(string $name, array $def, ?string $value, string $prefix =
 function valid_media_path(string $v): bool
 {
     if ($v === '') return true;
-    // Screenshots shipped with the code (Portfolio)
-    if (preg_match('~^assets/images/work/[\w.-]+$~', $v)) return is_file(ROOT_DIR . '/' . $v);
+    // Screenshots and client logos shipped with the code
+    if (preg_match('~^assets/images/(work|clients)/[\w.-]+$~', $v)) return is_file(ROOT_DIR . '/' . $v);
     if (!preg_match('~^uploads/[\w.-]+$~', $v)) return false;
     $st = db()->prepare('SELECT 1 FROM media WHERE path = ?');
     $st->execute([$v]);
