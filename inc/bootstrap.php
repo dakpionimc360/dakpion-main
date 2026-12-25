@@ -176,6 +176,15 @@ function migrate(PDO $pdo): void
         }
         $pdo->commit();
     }
+    if (!in_array('_v8', $flags, true)) {
+        // New portrait shipped with the code, for the team member of that name
+        $pdo->beginTransaction();
+        if ($pdo->exec("INSERT OR IGNORE INTO settings (key, value) VALUES ('_v8', '1')")) {
+            $pdo->prepare('UPDATE c_team SET photo = ? WHERE lower(name) = lower(?)')
+                ->execute(['assets/images/team/mehedy-hasan-bappy.webp', 'Mehedy Hasan Bappy']);
+        }
+        $pdo->commit();
+    }
 }
 
 function insert_row(PDO $pdo, string $table, array $row): int
