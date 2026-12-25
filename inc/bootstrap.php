@@ -167,6 +167,15 @@ function migrate(PDO $pdo): void
         }
         $pdo->commit();
     }
+    if (!in_array('_v7', $flags, true)) {
+        // Videos and designs shipped with the code (assets/media), after the websites.
+        $pdo->beginTransaction();
+        if ($pdo->exec("INSERT OR IGNORE INTO settings (key, value) VALUES ('_v7', '1')")) {
+            $sort = (int)$pdo->query('SELECT MAX(sort) FROM c_projects')->fetchColumn();
+            foreach (require __DIR__ . '/media-projects.php' as $p) insert_row($pdo, 'c_projects', $p + ['sort' => ++$sort]);
+        }
+        $pdo->commit();
+    }
 }
 
 function insert_row(PDO $pdo, string $table, array $row): int
