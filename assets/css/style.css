@@ -734,15 +734,15 @@ p { margin:0 0 1em; }
 .form-error { margin:0 0 16px; padding:12px 16px; border-radius:14px; background:#FDECEA; color:#9B2C1F; font-size:14.5px; }
 .form-error[hidden] { display:none; }
 /* Floating WhatsApp: turning text ring, ripples, a wiggle and a "typing…" bubble */
-.wa-float { position:fixed; right:14px; bottom:14px; z-index:70; width:104px; height:104px; display:grid; place-items:center; }
+.wa-float { position:fixed; right:14px; bottom:14px; z-index:70; width:86px; height:86px; display:grid; place-items:center; }
 .wa-float > * { grid-area:1 / 1; }
-.wa-ring { width:104px; height:104px; border-radius:50%; background:rgba(255,255,255,.92); box-shadow:0 10px 30px rgba(44,45,47,.16); animation:wa-spin 14s linear infinite; }
+.wa-ring { width:86px; height:86px; animation:wa-spin 14s linear infinite; }
 .wa-ring path { fill:none; }
-.wa-ring text { font-family:var(--ff-d); font-weight:700; font-size:10.5px; letter-spacing:.06em; fill:var(--g-900); }
-.wa-dot { position:relative; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; background:#25D366; color:#fff; box-shadow:0 8px 22px rgba(37,211,102,.45); transition:transform .4s var(--ease), background .3s; }
+.wa-ring text { font-family:var(--ff-d); font-weight:700; font-size:10.5px; letter-spacing:.06em; fill:var(--g-900); stroke:rgba(255,255,255,.85); stroke-width:2.5px; paint-order:stroke; }
+.wa-dot { position:relative; width:50px; height:50px; border-radius:50%; display:grid; place-items:center; background:#25D366; color:#fff; box-shadow:0 8px 22px rgba(37,211,102,.45); transition:transform .4s var(--ease), background .3s; }
 .wa-dot::before, .wa-dot::after { content:''; position:absolute; inset:0; border-radius:50%; border:2px solid #25D366; animation:wa-ripple 2.4s ease-out infinite; pointer-events:none; }
 .wa-dot::after { animation-delay:1.2s; }
-.wa-dot .icon { width:32px; height:32px; animation:wa-wiggle 4s ease-in-out infinite; }
+.wa-dot .icon { width:25px; height:25px; animation:wa-wiggle 4s ease-in-out infinite; }
 .wa-float:hover .wa-dot { transform:scale(1.1); background:var(--g-900); }
 .wa-float:hover .wa-ring { animation-duration:5s; }
 .wa-bubble { position:absolute; right:calc(100% + 10px); top:50%; translate:0 -50%; display:grid; place-items:center; padding:11px 18px; border-radius:20px 20px 4px 20px; background:var(--g-900); color:#fff; white-space:nowrap; transform-origin:right center; pointer-events:none; animation:wa-pop 12s var(--ease) 2s infinite both; }
@@ -761,7 +761,7 @@ p { margin:0 0 1em; }
 @keyframes wa-typing { 0%, 12% { opacity:1; } 14%, 100% { opacity:0; } }
 @keyframes wa-text { 0%, 12% { opacity:0; } 15%, 100% { opacity:1; } }
 @keyframes wa-bounce { 50% { transform:translateY(-5px); } }
-@media (max-width:640px) { .wa-float { right:8px; bottom:8px; width:84px; height:84px; } .wa-ring { width:84px; height:84px; } .wa-dot { width:52px; height:52px; } .wa-dot .icon { width:26px; height:26px; } .wa-bubble { display:none; } }
+@media (max-width:640px) { .wa-float { right:8px; bottom:8px; width:72px; height:72px; } .wa-ring { width:72px; height:72px; } .wa-dot { width:42px; height:42px; } .wa-dot .icon { width:21px; height:21px; } .wa-bubble { display:none; } }
 @media (prefers-reduced-motion:reduce) { .wa-float *, .wa-float *::before, .wa-float *::after { animation:none !important; } .wa-dot::before, .wa-dot::after, .wa-bubble { opacity:0; } .wa-float:hover .wa-bubble { opacity:1; } .wa-bubble i { opacity:0; } }
 
 /* ── Offer bar & popup ── */
