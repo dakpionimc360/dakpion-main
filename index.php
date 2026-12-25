@@ -84,17 +84,20 @@ page_start('home');
       <div><div class="label" data-reveal>Selected work</div><h2 data-split><?= heading(t('home', 'work_title')) ?></h2></div>
       <a href="<?= url('portfolio') ?>" class="btn btn--line" data-reveal>All work <?= icon('arrow-ur') ?></a>
     </div>
-    <div class="wl" data-cursor="View">
-<?php foreach ($featured as $i => $p): ?>
-      <a class="wl-row" href="<?= url('portfolio') ?>">
-        <span class="i"><?= sprintf('%02d', $i + 1) ?></span>
-        <h3><?= e($p['title']) ?></h3>
-        <span class="meta"><?= e(implode(' · ', array_filter([$p['industry'], $p['kind']]))) ?></span>
-        <span class="kpi"><?= e($p['kpi']) ?><small><?= e($p['kpi_label']) ?></small></span>
+  </div>
+  <!-- One endless row per project: the name, a window into the work, its field -->
+  <div class="reel" data-cursor="View">
+    <div class="reel-tilt">
+<?php foreach ($featured as $p): $site = safe_url($p['video']); ?>
+      <a class="reel-row" href="<?= e($site ?: url('portfolio')) ?>"<?= $site ? ' target="_blank" rel="noopener"' : '' ?> aria-label="<?= e($p['title']) ?>">
+        <span class="reel-track" aria-hidden="true">
+<?php for ($n = 0; $n < 6; $n++): ?>
+          <span class="reel-item"><b><?= e($p['title']) ?></b><?php if ($p['image']): ?><i><img src="<?= e(media_url($p['image'])) ?>" alt="" loading="lazy"></i><?php endif; ?><small><?= e($p['industry'] ?: $p['kind']) ?></small><u>✺</u></span>
+<?php endfor; ?>
+        </span>
       </a>
 <?php endforeach; ?>
     </div>
-    <div class="preview" aria-hidden="true"><?php foreach ($featured as $p) echo thumb($p); ?></div>
   </div>
 </section>
 <?php endif; ?>

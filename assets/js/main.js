@@ -480,6 +480,36 @@
     });
   }
 
+  /* Selected work: rows drift in opposite directions, speed up with scrolling, and stop under the pointer */
+  function initReel() {
+    const reel = $('.reel');
+    if (!reel) return;
+    const rows = $$('.reel-row', reel).map((row, i) => {
+      const r = { track: $('.reel-track', row), sign: i % 2 ? 1 : -1, x: 0, k: 1, held: false };
+      r.set = gsap.quickSetter(r.track, 'x', 'px');
+      ['pointerenter', 'focus'].forEach(t => row.addEventListener(t, () => { r.held = true; }));
+      ['pointerleave', 'blur'].forEach(t => row.addEventListener(t, () => { r.held = false; }));
+      return r;
+    });
+    let vel = 0, seen = false;
+    new IntersectionObserver(([en]) => { seen = en.isIntersecting; }).observe(reel);
+    ScrollTrigger.create({ trigger: reel, start: 'top bottom', end: 'bottom top', onUpdate: self => { vel = self.getVelocity(); } });
+    gsap.ticker.add((t, dt) => {
+      if (!seen) return;
+      const f = dt / 16.67;
+      vel *= Math.pow(.92, f);
+      const boost = Math.min(Math.abs(vel), 3600) / 420;
+      rows.forEach(r => {
+        const half = r.track.offsetWidth / 2;
+        if (!half) return;
+        r.k += ((r.held ? 0 : 1) - r.k) * Math.min(1, .09 * f);
+        r.x = (r.x + (0.7 + boost) * r.sign * (vel < 0 ? -1 : 1) * r.k * f) % half;
+        if (r.x > 0) r.x -= half;
+        r.set(r.x);
+      });
+    });
+  }
+
   function initWorkPreview() {
     const list = $('.wl'), pv = $('.preview');
     if (!list || !pv) return;
@@ -610,6 +640,7 @@
       initFooterWord();
       initBlobs();
       if (finePointer) { initCursor(); initMagnetic(); initTilt(); initWorkPreview(); }
+      initReel();
       ScrollTrigger.refresh();
     };
     const fontsReady = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]) : Promise.resolve();
