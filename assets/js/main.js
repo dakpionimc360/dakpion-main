@@ -112,6 +112,41 @@
     }));
   }
 
+  /* "Let's talk" buttons open the enquiry form in place; the overlay grows out of the button */
+  function initTalk() {
+    const talk = $('dialog.talk');
+    if (!talk || !talk.showModal) return;
+    const path = a => new URL(a.href, location.href).pathname.replace(/\/$/, '');
+    let closing = false;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a.btn, a.btn-orb');
+      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !/\/contact(\.php)?$/.test(path(a))) return;
+      e.preventDefault();
+      const r = a.getBoundingClientRect();
+      talk.style.setProperty('--x', (r.left + r.width / 2) + 'px');
+      talk.style.setProperty('--y', (r.top + r.height / 2) + 'px');
+      talk.classList.remove('closing');
+      talk.showModal();
+      lenis?.stop();
+    }, true);
+    const close = () => {
+      if (closing) return;
+      closing = true;
+      talk.classList.add('closing');
+      setTimeout(() => {
+        talk.close();
+        closing = false;
+        // after a sent message, the next opening starts with a fresh form
+        const ok = $('.form-success', talk);
+        if (ok.classList.contains('show')) { ok.classList.remove('show'); $('form', talk).style.display = ''; }
+      }, reduced ? 0 : 450);
+    };
+    $('.talk-x', talk).addEventListener('click', close);
+    talk.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    talk.addEventListener('click', e => { if (e.target === talk) close(); });
+    talk.addEventListener('close', () => lenis?.start());
+  }
+
   /* Offer popup: shows after its delay, at most once per session/day/week/ever (set in the admin). */
   function initPopup() {
     const pop = $('#offer-popup');
@@ -606,6 +641,7 @@
     initFaq();
     initFilter();
     initForms();
+    initTalk();
     initPopup();
     initReels();
     initRotator();

@@ -1,8 +1,6 @@
 <?php
 require __DIR__ . '/inc/layout.php';
 
-const FORM_SERVICES = ['Full 360° campaign', 'Strategy', 'Branding', 'Social media', 'Performance ads', 'SEO', 'Video production', 'Website', 'ATL media', 'BTL / events'];
-
 $email = setting('email');
 $phone = setting('phone');
 $wa = setting('whatsapp');
@@ -33,30 +31,7 @@ page_hero('Contact', 'Contact', heading(t('contact', 'hero_title')), t('contact'
       </ul>
     </div>
     <div class="form" id="contact-form" data-reveal>
-      <form data-form<?= $sent ? ' style="display:none"' : '' ?> action="<?= url('contact-submit') ?>" method="post" novalidate>
-        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="form-row">
-          <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required maxlength="120" autocomplete="name"></div>
-          <div class="field"><label for="f-company">Company / brand *</label><input id="f-company" name="company" required maxlength="160" autocomplete="organization"></div>
-        </div>
-        <div class="form-row">
-          <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" required maxlength="160" autocomplete="email"></div>
-          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
-        </div>
-        <div class="field"><label>What do you need?</label><div class="chips"><?php foreach (FORM_SERVICES as $s): ?><label><input type="checkbox" name="services[]" value="<?= e($s) ?>"><span><?= e($s) ?></span></label><?php endforeach; ?></div></div>
-        <div class="form-row">
-          <div class="field"><label for="f-industry">Industry</label><select id="f-industry" name="industry"><option value="">Select…</option><?php foreach (items('industries') as $ind): ?><option><?= e($ind['name']) ?></option><?php endforeach; ?><option>Other</option></select></div>
-          <div class="field"><label for="f-budget">Monthly budget</label><select id="f-budget" name="budget"><option value="">Select…</option><?php foreach (lines(setting('budgets')) as $b): ?><option><?= e($b) ?></option><?php endforeach; ?></select></div>
-        </div>
-        <div class="field"><label for="f-msg">Tell us about your project *</label><textarea id="f-msg" name="message" required maxlength="5000" placeholder="Goals, timelines, current challenges…"></textarea></div>
-        <p class="form-error" role="alert"<?= $error ? '' : ' hidden' ?>><?= e($error) ?></p>
-        <button class="btn btn--lime btn--lg" type="submit" style="width:100%" data-magnetic=".1"><?= e(t('contact', 'form_button')) ?> <?= icon('arrow-ur') ?></button>
-      </form>
-      <div class="form-success<?= $sent ? ' show' : '' ?>" role="status">
-        <div class="ok"><?= icon('check') ?></div>
-        <h3><?= e(setting('success_title', 'Message received!')) ?></h3>
-        <p><?= e(setting('success_text')) ?></p>
-      </div>
+      <?php contact_form($sent, $error); ?>
     </div>
   </div>
 </section>

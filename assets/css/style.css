@@ -945,3 +945,37 @@ html:has(.wk-view[open]) { overflow:hidden; }
 .reel-item small { font-family:var(--ff); font-size:clamp(12px, 1.1vw, 15px); font-weight:600; padding:.45em 1em; border:1.5px solid currentColor; border-radius:var(--r-full); }
 .reel-item u { text-decoration:none; font-size:.38em; margin-inline:.4em; }
 @media (prefers-reduced-motion:reduce) { .reel-tilt { transform:none; width:100%; margin:0; } .reel-item i { transition:none; } }
+
+/* "Let's talk" popup */
+.talk { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; border:0; padding:clamp(10px, 3vw, 40px); background:rgba(30,31,33,.82); overflow:auto; overscroll-behavior:contain; }
+.talk[open] { display:flex; animation:talk-open .7s var(--ease-io) both; }
+.talk.closing { animation:talk-close .45s var(--ease-io) both; }
+.talk::backdrop { background:transparent; }
+.talk, .talk * { cursor:auto !important; }
+.talk button, .talk a, .talk .chips label, .talk select { cursor:pointer !important; }
+.talk-card { position:relative; margin:auto; width:min(1040px, 100%); display:grid; grid-template-columns:.8fr 1.2fr; background:#fff; border-radius:var(--r-lg); overflow:hidden; }
+.talk-side { background:var(--lime); padding:clamp(24px, 3.4vw, 46px); display:flex; flex-direction:column; gap:18px; }
+.talk-side h2 { margin:0; font-size:clamp(34px, 4vw, 54px); line-height:1.02; }
+.talk-side .hl::before, .talk-side .hl::after { background:#fff; }
+.talk-side p { margin:0; color:var(--g-900); }
+.talk-side ul { margin:auto 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+.talk-side a { display:inline-flex; align-items:center; gap:10px; padding:11px 18px; border-radius:var(--r-full); background:var(--g-900); color:#fff; font-size:14px; font-weight:600; max-width:100%; overflow-wrap:anywhere; }
+.talk-side a .icon { width:18px; height:18px; }
+.talk .form { margin:0; border-radius:0; box-shadow:none; background:#fff; padding:clamp(22px, 3vw, 40px); }
+.talk .field { margin-bottom:12px; }
+.talk .field input, .talk .field select, .talk .field textarea { background:var(--paper-2); }
+.talk textarea { min-height:80px; height:80px; }
+.talk-x { position:absolute; top:12px; right:12px; z-index:2; width:42px; height:42px; border-radius:50%; background:var(--g-900); color:#fff; font-size:26px; line-height:1; transition:transform .4s var(--ease), background .3s; }
+.talk-x:hover { transform:rotate(90deg); background:var(--lime-deep); }
+.talk[open] .talk-side > *, .talk[open] .form form > * { animation:talk-up .6s var(--ease) both .3s; }
+.talk[open] .talk-side > :nth-child(2), .talk[open] form > :nth-child(3) { animation-delay:.36s; }
+.talk[open] .talk-side > :nth-child(3), .talk[open] form > :nth-child(4) { animation-delay:.42s; }
+.talk[open] form > :nth-child(5) { animation-delay:.48s; }
+.talk[open] form > :nth-child(6) { animation-delay:.54s; }
+.talk[open] form > :nth-child(n+7) { animation-delay:.6s; }
+html:has(.talk[open]) { overflow:hidden; }
+@keyframes talk-open { from { clip-path:circle(0 at var(--x, 50%) var(--y, 50%)); } to { clip-path:circle(160% at var(--x, 50%) var(--y, 50%)); } }
+@keyframes talk-close { from { clip-path:circle(160% at var(--x, 50%) var(--y, 50%)); } to { clip-path:circle(0 at var(--x, 50%) var(--y, 50%)); } }
+@keyframes talk-up { from { opacity:0; transform:translateY(24px); } }
+@media (max-width:760px) { .talk-card { grid-template-columns:1fr; margin-block:0 auto; } .talk-side { padding-top:62px; gap:12px; } .talk-side p { font-size:14px; } .talk-side ul { margin:0; } }
+@media (prefers-reduced-motion:reduce) { .talk[open], .talk.closing, .talk[open] * { animation:none !important; } }
