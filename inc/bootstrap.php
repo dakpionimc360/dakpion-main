@@ -213,6 +213,19 @@ function migrate(PDO $pdo): void
         }
         $pdo->commit();
     }
+    if (!in_array('_v11', $flags, true)) {
+        // Digital marketing work; a project with the same name is left as it is
+        $pdo->beginTransaction();
+        if ($pdo->exec("INSERT OR IGNORE INTO settings (key, value) VALUES ('_v11', '1')")) {
+            $has = $pdo->prepare('SELECT COUNT(*) FROM c_projects WHERE active = 1 AND lower(title) = lower(?)');
+            $sort = (int)$pdo->query('SELECT MAX(sort) FROM c_projects')->fetchColumn();
+            foreach (require __DIR__ . '/marketing-projects.php' as $p) {
+                $has->execute([$p['title']]);
+                if (!$has->fetchColumn()) insert_row($pdo, 'c_projects', $p + ['sort' => ++$sort]);
+            }
+        }
+        $pdo->commit();
+    }
 }
 
 function insert_row(PDO $pdo, string $table, array $row): int
