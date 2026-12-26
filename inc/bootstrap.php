@@ -226,6 +226,14 @@ function migrate(PDO $pdo): void
         }
         $pdo->commit();
     }
+    if (!in_array('_v12', $flags, true)) {
+        // ADI Krishi is no longer shown among the clients (it can be switched back on in Admin)
+        $pdo->beginTransaction();
+        if ($pdo->exec("INSERT OR IGNORE INTO settings (key, value) VALUES ('_v12', '1')")) {
+            $pdo->prepare('UPDATE c_clients SET active = 0 WHERE name = ?')->execute(['ADI Krishi']);
+        }
+        $pdo->commit();
+    }
 }
 
 function insert_row(PDO $pdo, string $table, array $row): int
