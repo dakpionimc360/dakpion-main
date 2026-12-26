@@ -185,6 +185,21 @@ function migrate(PDO $pdo): void
         }
         $pdo->commit();
     }
+    if (!in_array('_v9', $flags, true)) {
+        // The five projects shown on the home page, in this order (they also lead the Work page)
+        $pdo->beginTransaction();
+        if ($pdo->exec("INSERT OR IGNORE INTO settings (key, value) VALUES ('_v9', '1')")) {
+            $lead = ['https://healthstorybd.org', 'https://amintravels.com.bd', 'https://profdrfmsiddiqui.com', 'https://techtackbd.com', 'https://lumenandforge.com'];
+            $find = $pdo->prepare('SELECT COUNT(*) FROM c_projects WHERE active = 1 AND video = ?');
+            $found = array_filter($lead, function ($url) use ($find) { $find->execute([$url]); return (bool)$find->fetchColumn(); });
+            if ($found) {
+                $pdo->exec('UPDATE c_projects SET featured = 0');
+                $set = $pdo->prepare('UPDATE c_projects SET featured = 1, sort = ? WHERE video = ?');
+                foreach (array_values($found) as $i => $url) $set->execute([$i - count($lead), $url]);
+            }
+        }
+        $pdo->commit();
+    }
 }
 
 function insert_row(PDO $pdo, string $table, array $row): int

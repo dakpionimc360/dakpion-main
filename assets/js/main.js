@@ -574,6 +574,10 @@
     });
     panels.forEach((p, i) => {
       $('.spot-tab', p).addEventListener('click', () => open(i));
+      // a mouse only has to rest on a panel; the short wait skips panels it just passes over
+      let wait;
+      p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wait = setTimeout(() => open(i), 110); });
+      p.addEventListener('pointerleave', () => clearTimeout(wait));
       $('.spot-bar', p).addEventListener('animationend', () => open((i + 1) % panels.length));
     });
     new IntersectionObserver(([en]) => box.classList.toggle('live', en.isIntersecting), { threshold: .35 }).observe(box);
