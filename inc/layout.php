@@ -12,6 +12,41 @@ function nav_items(): array
     return $nav;
 }
 
+/**
+ * Dropdown content for the header menu, by nav key.
+ * Each link: [href, name, small text, icon, preview image]
+ */
+function mega_menus(): array
+{
+    $cut = fn(string $t) => mb_strimwidth($t, 0, 58, '…');
+    $menus = [];
+    $links = [];
+    foreach (items('services') as $s) {
+        $links[] = ['services#' . $s['slug'], $s['name'], $cut((string)$s['short']), $s['icon'], card_art('svc-' . $s['slug'])];
+    }
+    if ($links) $menus['services'] = ['title' => 'Eight ways we grow brands', 'all' => 'All services', 'links' => $links];
+
+    $links = [];
+    foreach (items('industries') as $i) {
+        $links[] = ['industries#' . $i['slug'], $i['name'], $cut((string)$i['text']), $i['icon'], ''];
+    }
+    if ($links) $menus['industries'] = ['title' => 'Built around your market', 'all' => 'All industries', 'links' => $links];
+
+    $projects = items('projects');
+    $links = [];
+    foreach (WORK_SECTIONS as $slug => $s) {
+        $in = section_projects($projects, $s);
+        if (!$in || $slug === 'other-websites') continue;
+        $img = '';
+        foreach ($in as $p) if ($p['image']) { $img = media_url($p['image']); break; }
+        $n = count($in);
+        $icons = ['web-development' => 'web', 'mobile-app' => 'web', 'video-editing' => 'video', 'graphic-design' => 'brand'];
+        $links[] = ["portfolio/$slug", $s['label'], $n . ($n > 1 ? ' projects' : ' project'), $icons[$s['parent'] ?? $slug] ?? 'target', $img];
+    }
+    if ($links) $menus['work'] = ['title' => 'See what we have made', 'all' => 'All work', 'links' => $links];
+    return $menus;
+}
+
 function icon(string $name, string $class = 'icon'): string
 {
     return '<svg class="' . $class . '" aria-hidden="true"><use href="' . url('assets/icons/sprite.svg') . '#i-' . e($name) . '"/></svg>';
@@ -90,15 +125,36 @@ setTimeout(function(){if(!window.__animReady){r.classList.add('no-anim');r.class
 <?php endif; ?>
   <div class="container header-inner">
     <a href="<?= url() ?>" class="brand" aria-label="<?= e($brand) ?> home"><img src="<?= url('assets/images/logo-dark.webp') ?>" width="420" height="116" alt="<?= e($brand) ?>"></a>
-    <nav aria-label="Main"><ul class="nav"><?php foreach (nav_items() as $k => [$href, $label]): ?><li><a href="<?= url($href) ?>" data-nav="<?= $k ?>" data-text="<?= $label ?>"><span><?= $label ?></span></a></li><?php endforeach; ?></ul></nav>
+    <nav aria-label="Main"><ul class="nav"><?php $menus = mega_menus(); foreach (nav_items() as $k => [$href, $label]): ?><li><a href="<?= url($href) ?>" data-nav="<?= $k ?>" data-text="<?= $label ?>"<?= isset($menus[$k]) ? ' aria-haspopup="true" aria-expanded="false" aria-controls="mega-' . $k . '" class="has-mega"' : '' ?>><span><?= $label ?></span></a></li><?php endforeach; ?></ul></nav>
     <div class="header-right">
       <a href="<?= url('contact') ?>" class="btn btn--grey" data-magnetic=".2"><?= e(t('global', 'header_button')) ?> <?= icon('arrow-ur') ?></a>
       <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span>Menu</span><i><b></b><b></b></i></button>
     </div>
   </div>
+  <div class="mega">
+    <div class="container">
+      <div class="mega-box">
+<?php foreach ($menus as $k => $m): $first = ''; foreach ($m['links'] as $l) if ($l[4]) { $first = $l[4]; break; } ?>
+        <div class="mega-panel" id="mega-<?= $k ?>" data-for="<?= $k ?>">
+          <div class="mega-intro">
+            <b><?= e($m['title']) ?></b>
+<?php if ($first): ?>            <span class="mega-shot"><img src="<?= e($first) ?>" alt="" loading="lazy"></span>
+<?php endif; ?>
+            <a class="btn btn--grey" href="<?= url(nav_items()[$k][0]) ?>"><?= e($m['all']) ?> <?= icon('arrow-ur') ?></a>
+          </div>
+          <ul>
+<?php foreach ($m['links'] as $n => [$href, $name, $text, $ic, $img]): [$path, $hash] = explode('#', $href) + [1 => '']; ?>
+            <li style="--i:<?= $n ?>"><a href="<?= url($path) . ($hash !== '' ? '#' . e($hash) : '') ?>"<?= $img ? ' data-img="' . e($img) . '"' : '' ?>><i><?= icon($ic ?: 'target') ?></i><span><b><?= e($name) ?></b><small><?= e($text) ?></small></span></a></li>
+<?php endforeach; ?>
+          </ul>
+        </div>
+<?php endforeach; ?>
+      </div>
+    </div>
+  </div>
 </header>
-<div class="menu" id="menu">
-  <ul><?php $i = 0; foreach (nav_items() as [$href, $label]): ?><li><a href="<?= url($href) ?>" style="--i:<?= $i++ ?>"><?= $label ?></a></li><?php endforeach; ?></ul>
+<div class="menu" id="menu" data-lenis-prevent>
+  <ul><?php $i = 0; foreach (nav_items() as $k => [$href, $label]): ?><li style="--i:<?= $i++ ?>"><a href="<?= url($href) ?>" style="--i:<?= $i - 1 ?>"><?= $label ?></a><?php if (isset($menus[$k])): ?><button type="button" class="msub-btn" aria-expanded="false" aria-label="Show <?= $label ?> list">+</button><div class="msub"><div><?php foreach ($menus[$k]['links'] as [$h, $name]): [$path, $hash] = explode('#', $h) + [1 => '']; ?><a href="<?= url($path) . ($hash !== '' ? '#' . e($hash) : '') ?>"><?= e($name) ?></a><?php endforeach; ?></div></div><?php endif; ?></li><?php endforeach; ?></ul>
   <div class="menu-foot"><?php if ($email): ?><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a><?php endif; ?><span><?= e(implode(' · ', array_filter([$phone, setting('address_short')]))) ?></span></div>
 </div>
 

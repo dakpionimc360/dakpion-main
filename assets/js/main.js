@@ -48,6 +48,54 @@
     $$('.menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   }
 
+  /* Header dropdowns: one box that changes size as the pointer moves between Services, Industries and Work */
+  function initMega() {
+    const header = $('.site-header'), mega = $('.mega'), box = $('.mega-box');
+    if (!header || !mega) return;
+    const triggers = $$('.nav a.has-mega'), panels = $$('.mega-panel', mega);
+    let timer, current = '';
+    const set = key => {
+      current = key;
+      header.classList.toggle('mega-open', !!key);
+      triggers.forEach(t => t.setAttribute('aria-expanded', String(t.dataset.nav === key)));
+      panels.forEach(p => p.classList.toggle('on', p.dataset.for === key));
+      const on = panels.find(p => p.dataset.for === key);
+      if (on) box.style.height = on.offsetHeight + 'px';
+    };
+    const later = (key, ms) => { clearTimeout(timer); timer = setTimeout(() => set(key), ms); };
+    $$('.nav a').forEach(a => {
+      const key = a.classList.contains('has-mega') ? a.dataset.nav : '';
+      a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') later(key, current ? 40 : 90); });
+      a.addEventListener('focus', () => later(key, 0));
+      // on a touch screen the first tap opens the list, the second follows the link
+      a.addEventListener('click', e => { if (key && current !== key && matchMedia('(hover: none)').matches) { e.preventDefault(); set(key); } });
+    });
+    $('.nav').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') later('', 220); });
+    box.addEventListener('pointerenter', () => clearTimeout(timer));
+    box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') later('', 220); });
+    header.addEventListener('focusout', e => { if (!header.contains(e.relatedTarget)) later('', 0); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !current) return;
+      const t = triggers.find(x => x.dataset.nav === current);
+      t?.focus(); later('', 0);
+    });
+    document.addEventListener('pointerdown', e => { if (current && !header.contains(e.target)) set(''); });
+    window.addEventListener('scroll', () => { if (current && header.classList.contains('is-hidden')) set(''); }, { passive: true });
+    $$('a', mega).forEach(a => {
+      a.addEventListener('click', () => set(''));
+      if (!a.dataset.img) return;
+      const img = $('.mega-shot img', a.closest('.mega-panel'));
+      ['pointerenter', 'focus'].forEach(t => a.addEventListener(t, () => {
+        if (!img || img.getAttribute('src') === a.dataset.img) return;
+        img.src = a.dataset.img;
+        img.animate?.([{ opacity: 0, transform: 'scale(1.1)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }));
+    });
+    $$('.msub-btn').forEach(b => b.addEventListener('click', () => {
+      b.setAttribute('aria-expanded', String(b.parentElement.classList.toggle('open')));
+    }));
+  }
+
   function initFaq() {
     $$('.faq-q').forEach(q => q.addEventListener('click', () => {
       const item = q.closest('.faq-item');
@@ -627,6 +675,7 @@
     initFaq();
     initFilter();
     initForms();
+    initMega();
     initTalk();
     initPopup();
     initReels();
