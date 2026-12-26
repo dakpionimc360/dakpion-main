@@ -142,11 +142,30 @@ setTimeout(function(){if(!window.__animReady){r.classList.add('no-anim');r.class
 <?php endif; ?>
             <a class="btn btn--grey" href="<?= url(nav_items()[$k][0]) ?>"><?= e($m['all']) ?> <?= icon('arrow-ur') ?></a>
           </div>
+<?php if ($k === 'work'): ?>
+          <div class="mm">
+<?php foreach (array_chunk($m['links'], (int)ceil(count($m['links']) / 2)) as $row): ?>
+            <div class="mm-row"><div class="mm-track">
+<?php for ($copy = 0; $copy < 2; $copy++): foreach ($row as [$href, $name, $text, $ic, $img]): ?>
+              <a class="mm-card" href="<?= url($href) ?>" data-img="<?= e($img) ?>"<?= $copy ? ' tabindex="-1" aria-hidden="true"' : '' ?>><?php if ($img): ?><img src="<?= e($img) ?>" alt="" loading="lazy"><?php endif; ?><span><b><?= e($name) ?></b><small><?= e($text) ?></small></span></a>
+<?php endforeach; endfor; ?>
+            </div></div>
+<?php endforeach; ?>
+          </div>
+<?php $logos = array_filter(items('clients'), fn($c) => $c['logo']); if ($logos): ?>
+          <div class="mm-row mm-logos" aria-label="Our clients"><div class="mm-track">
+<?php for ($copy = 0; $copy < 2; $copy++): foreach ($logos as $c): ?>
+            <span<?= $copy ? ' aria-hidden="true"' : '' ?>><img src="<?= e(media_url($c['logo'])) ?>" alt="<?= $copy ? '' : e($c['name']) ?>" loading="lazy"></span>
+<?php endforeach; endfor; ?>
+          </div></div>
+<?php endif; ?>
+<?php else: ?>
           <ul>
 <?php foreach ($m['links'] as $n => [$href, $name, $text, $ic, $img]): [$path, $hash] = explode('#', $href) + [1 => '']; ?>
             <li style="--i:<?= $n ?>"><a href="<?= url($path) . ($hash !== '' ? '#' . e($hash) : '') ?>"<?= $img ? ' data-img="' . e($img) . '"' : '' ?>><i><?= icon($ic ?: 'target') ?></i><span><b><?= e($name) ?></b><small><?= e($text) ?></small></span></a></li>
 <?php endforeach; ?>
           </ul>
+<?php endif; ?>
         </div>
 <?php endforeach; ?>
       </div>
