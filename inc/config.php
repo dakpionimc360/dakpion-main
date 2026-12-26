@@ -28,6 +28,7 @@ const PROJECT_TYPES = [
     'ecommerce' => 'Ecommerce', 'health' => 'Healthcare', 'doctor' => 'Doctor', 'services' => 'Business',
     'blog' => 'News & Blog', 'app' => 'Mobile App', 'other' => 'Other',
     'motion' => 'Motion Graphics', 'animation' => 'Animation', 'cgi' => 'CGI Animation', 'design' => 'Graphic Design',
+    'software' => 'Software',
 ];
 
 /*
@@ -37,6 +38,7 @@ const PROJECT_TYPES = [
  */
 const WORK_SECTIONS = [
     'web-development'   => ['label' => 'Web Development', 'types' => ['ecommerce', 'health', 'doctor', 'services', 'blog', 'other'], 'always' => true],
+    'software'          => ['label' => 'Software', 'types' => ['software'], 'always' => true],
     'mobile-app'        => ['label' => 'Mobile App', 'types' => ['app'], 'always' => true],
     'video-editing'     => ['label' => 'Video Editing', 'types' => ['motion', 'animation', 'cgi'], 'cats' => ['production'], 'always' => true],
     'graphic-design'    => ['label' => 'Graphic Design', 'types' => ['design'], 'cats' => ['branding'], 'always' => true],

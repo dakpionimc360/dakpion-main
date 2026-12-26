@@ -40,7 +40,7 @@ function mega_menus(): array
         $img = '';
         foreach ($in as $p) if ($p['image']) { $img = media_url($p['image']); break; }
         $n = count($in);
-        $icons = ['web-development' => 'web', 'mobile-app' => 'web', 'video-editing' => 'video', 'graphic-design' => 'brand'];
+        $icons = ['web-development' => 'web', 'mobile-app' => 'web', 'software' => 'web', 'video-editing' => 'video', 'graphic-design' => 'brand'];
         $links[] = ["portfolio/$slug", $s['label'], $n . ($n > 1 ? ' projects' : ' project'), $icons[$s['parent'] ?? $slug] ?? 'target', $img];
     }
     if ($links) $menus['work'] = ['title' => 'See what we have made', 'all' => 'All work', 'links' => $links];
