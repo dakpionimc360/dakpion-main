@@ -460,9 +460,17 @@
       const sign = idx % 2 ? 1 : -1;
       let x = sign > 0 ? -tracks[0].offsetWidth : 0;
       const setX = gsap.quickSetter(tracks, 'x', 'px');
+      dragX(tape, dx => {
+        const w = tracks[0].offsetWidth;
+        x += dx;
+        while (x <= -w) x += w;
+        while (x > 0) x -= w;
+        setX(x);
+      }, { touch: true });
       gsap.ticker.add((t, dt) => {
         const w = tracks[0].offsetWidth;
         if (!w) return;
+        if (tape.classList.contains('dragging')) return;
         const speed = (0.9 + Math.min(vel, 4000) / 380) * (dt / 16.67);
         x += speed * sign * dir;
         if (x <= -w) x += w;
@@ -476,6 +484,7 @@
   function initHScroll(mm) {
     const pin = $('.hs-pin'), track = $('.hs-track');
     if (!pin || !track) return;
+    dragX(pin, dx => { if (window.innerWidth > 980) window.scrollBy({ top: -dx, behavior: 'instant' }); });
     mm.add('(min-width: 981px)', () => {
       const dist = () => track.scrollWidth - window.innerWidth;
       const skew = gsap.quickTo(track, 'skewX', { duration: .5, ease: 'power3' });
@@ -632,6 +641,90 @@
     }));
   }
 
+  /* Pull something sideways by hand. A real pull swallows the click that follows it,
+     so dragging across a link doesn't open it. */
+  function dragX(el, move, { touch = false, end } = {}) {
+    let from = null, pulled = false;
+    el.addEventListener('pointerdown', e => {
+      pulled = false;
+      if (e.button === 0 && (touch || e.pointerType === 'mouse')) from = e.clientX;
+    });
+    window.addEventListener('pointermove', e => {
+      if (from === null) return;
+      const dx = e.clientX - from;
+      if (!pulled && Math.abs(dx) < 5) return;
+      pulled = true; el.classList.add('dragging');
+      from = e.clientX; move(dx);
+    });
+    const up = () => {
+      if (from === null) return;
+      from = null; el.classList.remove('dragging');
+      if (pulled && end) end();
+    };
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    el.addEventListener('click', e => { if (pulled) { e.preventDefault(); e.stopPropagation(); pulled = false; } }, true);
+    el.addEventListener('dragstart', e => e.preventDefault());
+  }
+
+  /* Logo, review and menu strips: they drift by themselves and are real scrollers,
+     so a finger, trackpad or mouse can push them either way, round and round. */
+  function initStrips() {
+    $$('.logos-row, .tm, .mm-row').forEach(box => {
+      const menu = box.matches('.mm-row');
+      const first = box.firstElementChild;
+      // the markup holds one set twice; `unit` is one set, `loop` its width
+      const unit = menu ? [...first.children].slice(0, first.children.length / 2) : [first];
+      const host = menu ? first : box;
+      const second = () => menu ? first.children[unit.length] : box.children[1];
+      const dir = menu && box.matches(':nth-child(2)') ? -1 : 1;
+      const pace = menu ? 36 : 45; // pixels a second
+      box.classList.add('strip');
+
+      let pos = 0, last = 0, rest = 0, then = 0, frame = 0, seen = false, held = false;
+      const loop = () => second().offsetLeft - unit[0].offsetLeft;
+      const wrap = () => {
+        const w = loop();
+        if (w <= 0) return;
+        // add copies until there is room to travel a whole set in either direction
+        for (let n = 0; n < 6 && box.scrollWidth - box.clientWidth < w + 2; n++) {
+          unit.forEach(el => {
+            const c = el.cloneNode(true);
+            c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1;
+            host.appendChild(c);
+          });
+        }
+        if (box.scrollLeft < 1) box.scrollLeft += w;
+        else if (box.scrollLeft >= w + 1) box.scrollLeft -= w;
+      };
+
+      const tick = now => {
+        frame = seen ? requestAnimationFrame(tick) : 0;
+        const dt = Math.min(now - (then || now), 50); then = now;
+        if (!box.clientWidth || (menu && !box.closest('.mega-open'))) return;
+        if (Math.abs(box.scrollLeft - last) > 2) rest = now + 1500; // someone else moved it
+        wrap();
+        const busy = reduced || held || now < rest || box.matches(':hover, :focus-within, .dragging');
+        if (busy) pos = box.scrollLeft;
+        else { pos += dir * pace * dt / 1000; box.scrollLeft = pos; if (Math.abs(box.scrollLeft - pos) > 2) pos = box.scrollLeft; }
+        last = box.scrollLeft;
+      };
+
+      dragX(box, dx => { box.scrollLeft -= dx; wrap(); }, { end: () => { rest = performance.now() + 1500; } });
+      box.addEventListener('touchstart', () => { held = true; }, { passive: true });
+      ['touchend', 'touchcancel'].forEach(t => box.addEventListener(t, () => { held = false; rest = performance.now() + 1500; }, { passive: true }));
+      new IntersectionObserver(([e]) => {
+        seen = e.isIntersecting;
+        if (seen && !frame) { then = 0; frame = requestAnimationFrame(tick); }
+      }).observe(box);
+    });
+
+    // the team slider already swipes; let a mouse pull it too
+    $$('.team-track').forEach(track => dragX(track, dx => {
+      track.style.scrollSnapType = 'none'; track.scrollLeft -= dx;
+    }, { end: () => { track.style.scrollSnapType = ''; } }));
+  }
+
   /* Home team: auto-sliding carousel (native scroll + snap, so swipe works too). */
   function initTeamSlider() {
     $$('[data-team-slider]').forEach(slider => {
@@ -712,6 +805,7 @@
     initReels();
     initRotator();
     initTeamSlider();
+    initStrips();
     window.__animReady = true;
 
     if (!animate) {

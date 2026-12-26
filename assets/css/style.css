@@ -457,9 +457,7 @@ p { margin:0 0 1em; }
 
 /* ── Testimonials marquee ────────────────────────── */
 .tm { display:flex; overflow:hidden; mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.tm-track { display:flex; gap:22px; padding-right:22px; flex:none; animation:slide 50s linear infinite; }
-.tm:hover .tm-track { animation-play-state:paused; }
-@keyframes slide { to { transform:translateX(-100%); } }
+.tm-track { display:flex; gap:22px; padding-right:22px; flex:none; }
 .quote { flex:0 0 min(440px, 82vw); padding:34px; border-radius:var(--r-lg); background:var(--white); border:1px solid var(--line); display:flex; flex-direction:column; gap:26px; }
 .quote .qm { font-family:var(--ff-d); font-weight:800; font-size:72px; line-height:.5; color:var(--lime); height:30px; }
 .quote blockquote { margin:0; font-size:18px; line-height:1.55; color:var(--g-900); font-weight:500; letter-spacing:-.01em; }
@@ -723,8 +721,7 @@ p { margin:0 0 1em; }
 .quote .av img { width:100%; height:100%; object-fit:cover; }
 .logos { padding:clamp(24px, 4vw, 56px) 0 clamp(40px, 6vw, 80px); }
 .logos-row { display:flex; overflow:hidden; margin-top:10px; mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.logos-track { display:flex; align-items:center; gap:clamp(40px, 6vw, 88px); padding-right:clamp(40px, 6vw, 88px); flex:none; animation:slide 40s linear infinite; }
-.logos-row:hover .logos-track { animation-play-state:paused; }
+.logos-track { display:flex; align-items:center; gap:clamp(40px, 6vw, 88px); padding-right:clamp(40px, 6vw, 88px); flex:none; }
 .logos-track { gap:clamp(16px, 2vw, 28px); padding-right:clamp(16px, 2vw, 28px); padding-block:10px 30px; }
 .logo-item { flex:none; display:grid; place-items:center; height:clamp(92px, 9vw, 120px); min-width:clamp(140px, 14vw, 200px); padding:14px clamp(18px, 2vw, 28px); border-radius:var(--r-lg); background:#fff; border:1px solid rgba(44,45,47,.08); box-shadow:0 6px 20px rgba(44,45,47,.06); transition:transform .4s var(--ease), box-shadow .4s; }
 .logo-item:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(44,45,47,.12); }
@@ -1042,9 +1039,7 @@ html:has(.talk[open]) { overflow:hidden; }
 /* Work menu: section cards and client logos drifting in rows; they stop under the pointer */
 .mm { min-width:0; display:grid; gap:10px; align-content:center; }
 .mm-row { overflow:hidden; min-width:0; -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.mm-track { display:flex; width:max-content; animation:mm-move 34s linear infinite; }
-.mm-row:nth-child(2) .mm-track { animation-direction:reverse; }
-.mm-row:hover .mm-track, .mm-row:focus-within .mm-track { animation-play-state:paused; }
+.mm-track { display:flex; width:max-content; }
 .mm-card { flex:none; width:210px; margin-right:10px; padding:8px; border-radius:18px; background:var(--paper-2); transition:background .3s; }
 .mm-card img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; border-radius:12px; }
 .mm-card span { display:block; padding:9px 6px 3px; white-space:nowrap; }
@@ -1052,9 +1047,6 @@ html:has(.talk[open]) { overflow:hidden; }
 .mm-card small { font-size:12.5px; color:var(--g-500); }
 .mm-card:hover, .mm-card:focus-visible { background:var(--lime-soft); }
 .mm-clients { grid-column:1 / -1; border-top:1px solid var(--line); padding-top:10px; }
-@keyframes mm-move { to { transform:translateX(-50%); } }
-@media (prefers-reduced-motion:reduce) { .mm-row { overflow-x:auto; } .mm-track { animation:none; } }
-.site-header:not(.mega-open) .mm-track { animation-play-state:paused; }
 
 /* Client tiles that turn over to the next logo */
 .flips { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; perspective:900px; }
@@ -1083,3 +1075,10 @@ html:has(dialog.talk[open]) { overflow:hidden; }
 .wk-grid.is-soft { columns:auto; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:clamp(16px, 2.6vw, 34px); align-items:start; }
 .wk-grid.is-soft .wk[hidden], .wk-grid.is-soft .wk.is-later { display:none; }
 @media (max-width:720px) { .wk-grid.is-soft { grid-template-columns:1fr; } }
+
+/* Strips you can push by hand */
+.logos-row, .tm, .mm-row { overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; }
+.logos-row::-webkit-scrollbar, .tm::-webkit-scrollbar, .mm-row::-webkit-scrollbar { display:none; }
+.strip, .tape, .hs-pin, .team-track { cursor:grab; user-select:none; -webkit-user-select:none; }
+.dragging, .dragging * { cursor:grabbing; }
+.tape { touch-action:pan-y; }
