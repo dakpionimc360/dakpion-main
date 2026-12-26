@@ -24,6 +24,7 @@
 
   function render() {
     const list = matching();
+    $('.wk-grid').classList.toggle('is-soft', key === 'software');
     cards.forEach(c => { c.hidden = true; c.classList.remove('in', 'is-later'); io.unobserve(c); });
     list.forEach((c, i) => { c.hidden = false; c.classList.toggle('is-later', i >= limit); });
     void document.body.offsetHeight; // restart the entrance

@@ -1074,3 +1074,12 @@ html:has(.talk[open]) { overflow:hidden; }
 .cl-head p { margin:0; color:var(--g-500); }
 @media (max-width:720px) { .flips { grid-template-columns:repeat(2, 1fr); } .cl-section .flip { height:92px; } }
 html:has(dialog.talk[open]) { overflow:hidden; }
+
+/* Software: each product sits in an app window with a line about what it does */
+.wk--soft .wk-media { overflow:visible; border:1px solid var(--line); border-top:31px solid var(--g-900); background:var(--paper-2); }
+.wk--soft .wk-media::before { content:''; position:absolute; left:14px; top:-20px; width:9px; height:9px; border-radius:50%; background:var(--lime); box-shadow:15px 0 0 #6b6c70, 30px 0 0 #6b6c70; }
+.wk--soft .wk-media img { border-radius:0 0 17px 17px; }
+.wk--soft .wk-cap > span { display:block; margin-top:4px; font-size:14px; line-height:1.5; }
+.wk-grid.is-soft { columns:auto; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:clamp(16px, 2.6vw, 34px); align-items:start; }
+.wk-grid.is-soft .wk[hidden], .wk-grid.is-soft .wk.is-later { display:none; }
+@media (max-width:720px) { .wk-grid.is-soft { grid-template-columns:1fr; } }

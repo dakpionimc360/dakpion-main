@@ -66,7 +66,7 @@ page_hero($current ? $current['label'] : 'Work', 'Our work', $head($current), t(
       <a class="btn btn--grey btn--lg" href="<?= url('contact') ?>">Ask for samples <?= icon('arrow-ur') ?></a>
     </div>
 
-    <div class="wk-grid">
+    <div class="wk-grid<?= $slug === 'software' ? ' is-soft' : '' ?>">
 <?php foreach ($projects as $p):
     $film = preg_match('~^assets/media/[\w.-]+\.mp4$~', (string)$p['video']) ? url($p['video']) : '';
     $site = $film ? '' : safe_url($p['video']);
@@ -79,7 +79,7 @@ page_hero($current ? $current['label'] : 'Work', 'Our work', $head($current), t(
     $sections = $in[$p['id']] ?? [];
     $label = PROJECT_TYPES[$p['type']] ?? $p['kind'];
     $href = $film ?: ($site ?: ($img ?: url('contact'))); ?>
-      <a class="wk wk--<?= $kind ?>" href="<?= e($href) ?>"<?= $site ? ' target="_blank" rel="noopener"' : '' ?>
+      <a class="wk wk--<?= $kind ?><?= $p['type'] === 'software' ? ' wk--soft' : '' ?>" href="<?= e($href) ?>"<?= $site ? ' target="_blank" rel="noopener"' : '' ?>
          data-sec="<?= e(implode(' ', $sections)) ?>" data-kind="<?= $kind ?>" data-poster="<?= e($img) ?>" data-title="<?= e($p['title']) ?>" data-note="<?= e($p['summary']) ?>" data-label="<?= e($label) ?>"
          data-cursor="<?= $film ? 'Play' : 'View' ?>"<?= !$current || in_array($slug, $sections, true) ? '' : ' hidden' ?>>
         <span class="wk-media" style="aspect-ratio:<?= (int)$w ?>/<?= (int)$h ?>">
@@ -89,7 +89,11 @@ page_hero($current ? $current['label'] : 'Work', 'Our work', $head($current), t(
 <?php if ($film): ?>          <span class="wk-play" aria-hidden="true"></span>
 <?php endif; ?>
         </span>
+<?php if ($p['type'] === 'software'): ?>
+        <span class="wk-cap"><b><?= e($p['title']) ?></b><span><?= e($p['summary']) ?></span></span>
+<?php else: ?>
         <span class="wk-cap"><b><?= e($p['title']) ?></b><span><?= e($label) ?></span></span>
+<?php endif; ?>
       </a>
 <?php endforeach; ?>
     </div>

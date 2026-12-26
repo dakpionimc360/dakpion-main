@@ -392,10 +392,20 @@
   function initReveals() {
     $$('[data-split]').forEach(el => { if (!el.closest('.page-hero')) splitReveal(el, false); });
 
-    ScrollTrigger.batch('[data-reveal]', {
-      start: 'top 90%', once: true,
-      onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: .08, ease: 'expo.out', overwrite: true })
-    });
+    // Watched by the browser itself, so a block can't stay hidden when the page's height changes after load
+    const shown = new IntersectionObserver(entries => {
+      const els = entries.filter(e => e.isIntersecting).map(e => e.target);
+      els.forEach(el => shown.unobserve(el));
+      if (els.length) gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: .08, ease: 'expo.out', overwrite: true });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    $$('[data-reveal]').forEach(el => shown.observe(el));
+    // and the scroll-linked effects are measured again whenever the page grows or shrinks
+    let again, tall = document.body.offsetHeight;
+    new ResizeObserver(() => {
+      if (Math.abs(document.body.offsetHeight - tall) < 4) return;
+      tall = document.body.offsetHeight;
+      clearTimeout(again); again = setTimeout(() => ScrollTrigger.refresh(), 250);
+    }).observe(document.body);
 
     $$('.hl').forEach(h => gsap.fromTo(h, { '--hl': 0 }, {
       '--hl': 1, duration: 1.1, ease: 'expo.inOut', delay: .4,
