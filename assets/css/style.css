@@ -176,7 +176,7 @@ p { margin:0 0 1em; }
 
 /* ── Header ──────────────────────────────────────── */
 .site-header { position:fixed; top:0; left:0; right:0; z-index:100; padding:22px 0; transition:transform .6s var(--ease), padding .4s var(--ease), background .4s, box-shadow .4s; }
-.site-header.is-scrolled { padding:12px 0; background:rgba(255,255,255,.86); backdrop-filter:saturate(1.6) blur(16px); -webkit-backdrop-filter:saturate(1.6) blur(16px); box-shadow:0 1px 0 var(--line); }
+.site-header.is-scrolled { padding:12px 0; background:rgba(255,255,255,.97); box-shadow:0 1px 0 var(--line); }
 .site-header.is-hidden { transform:translateY(-110%); }
 .header-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; }
 .brand img { height:40px; width:auto; }
@@ -205,7 +205,7 @@ p { margin:0 0 1em; }
 .hero { position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding:120px 0 40px; overflow:hidden; background:var(--white); }
 .hero-bg { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
 .hero-bg::before { content:''; position:absolute; inset:0; background-image:radial-gradient(var(--line-2) 1.2px, transparent 1.2px); background-size:28px 28px; mask-image:radial-gradient(ellipse 80% 70% at 70% 35%, #000 10%, transparent 70%); -webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 35%, #000 10%, transparent 70%); }
-.blob { position:absolute; border-radius:50%; filter:blur(60px); will-change:transform; }
+.blob { position:absolute; border-radius:50%; }
 .blob--1 { width:46vmax; height:46vmax; right:-12vmax; top:-14vmax; background:radial-gradient(circle, rgba(155,203,60,.55), rgba(155,203,60,0) 65%); }
 .blob--2 { width:30vmax; height:30vmax; left:-10vmax; bottom:-12vmax; background:radial-gradient(circle, rgba(88,89,91,.16), rgba(88,89,91,0) 65%); }
 .hero .container { position:relative; width:100%; }
@@ -1051,9 +1051,26 @@ html:has(.talk[open]) { overflow:hidden; }
 .mm-card b { display:block; font-size:14.5px; font-weight:600; color:var(--g-900); }
 .mm-card small { font-size:12.5px; color:var(--g-500); }
 .mm-card:hover, .mm-card:focus-visible { background:var(--lime-soft); }
-.mm-logos { grid-column:1 / -1; border-top:1px solid var(--line); padding-top:10px; }
-.mm-logos .mm-track { animation-duration:28s; }
-.mm-logos span { flex:none; display:grid; place-items:center; width:130px; height:56px; margin-right:12px; }
-.mm-logos img { max-width:100%; max-height:44px; object-fit:contain; }
+.mm-clients { grid-column:1 / -1; border-top:1px solid var(--line); padding-top:10px; }
 @keyframes mm-move { to { transform:translateX(-50%); } }
 @media (prefers-reduced-motion:reduce) { .mm-row { overflow-x:auto; } .mm-track { animation:none; } }
+.site-header:not(.mega-open) .mm-track { animation-play-state:paused; }
+
+/* Client tiles that turn over to the next logo */
+.flips { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; perspective:900px; }
+.flip { position:relative; margin:0; height:110px; display:grid; place-items:center; padding:18px; background:#fff; border:1px solid var(--line); border-radius:18px; transition:transform .45s var(--ease), border-color .3s; backface-visibility:hidden; }
+.flip.turn { transform:rotateX(90deg); transition:transform .3s ease-in; }
+.flip img { max-width:100%; max-height:100%; object-fit:contain; }
+.flip figcaption { position:absolute; left:8px; right:8px; bottom:6px; text-align:center; font-size:11.5px; color:var(--g-500); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:0; transition:opacity .25s; }
+.flip:hover { border-color:var(--lime); transform:translateY(-6px); }
+.flip:hover figcaption { opacity:1; }
+.mm-clients .flip { height:62px; padding:9px 14px; border-radius:14px; }
+.mm-clients .flip figcaption { display:none; }
+.cl-section .flips { padding:22px; border-radius:var(--r-lg); background:var(--g-900); }
+.cl-section .flip { border:0; height:130px; }
+.cl-section .flip:nth-child(even) { background:var(--lime-wash); }
+.cl-head { margin-bottom:26px; }
+.cl-head h2 { margin:0 0 8px; }
+.cl-head p { margin:0; color:var(--g-500); }
+@media (max-width:720px) { .flips { grid-template-columns:repeat(2, 1fr); } .cl-section .flip { height:92px; } }
+html:has(dialog.talk[open]) { overflow:hidden; }

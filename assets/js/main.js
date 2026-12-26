@@ -1,5 +1,5 @@
 /* DAKPION IMC — 360° Marketing Solutions · v4
-   Motion engine: GSAP + ScrollTrigger + SplitText + Lenis (self-hosted in /assets/js/vendor)
+   Motion engine: GSAP + ScrollTrigger + SplitText, with native scrolling (self-hosted in /assets/js/vendor)
    Everything degrades gracefully: without GSAP or with reduced motion, content is simply shown. */
 (function () {
   "use strict";
@@ -302,15 +302,31 @@
     }));
   }
 
-  /* ── Motion ───────────────────────────────────── */
-  function initLenis() {
-    if (typeof window.Lenis === 'undefined') return;
-    lenis = new Lenis({ lerp: .09, wheelMultiplier: 1 });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
+  /* Client tiles: one turns over every beat and shows the next logo. Only while they can be seen. */
+  function initFlips() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    $$('.flips').forEach(wall => {
+      const logos = JSON.parse(wall.dataset.logos), tiles = $$('.flip', wall);
+      if (logos.length <= tiles.length) return;
+      let next = tiles.length, at = 0, seen = false;
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(wall);
+      setInterval(() => {
+        if (!seen || document.hidden || getComputedStyle(wall).visibility === 'hidden' || wall.matches(':hover')) return;
+        at = (at + 3) % tiles.length; // skip around the wall instead of going left to right
+        const tile = tiles[at], shown = tiles.map(t => $('img', t).alt);
+        while (shown.includes(logos[next % logos.length][1])) next++;
+        const [src, name] = logos[next++ % logos.length];
+        const img = new Image();
+        img.onload = () => {
+          tile.classList.add('turn');
+          setTimeout(() => { $('img', tile).src = src; $('img', tile).alt = name; $('figcaption', tile).textContent = name; tile.classList.remove('turn'); }, 320);
+        };
+        img.src = src;
+      }, 1500);
+    });
   }
 
+  /* ── Motion ───────────────────────────────────── */
   function initPageTransitions() {
     const pt = $('.pt');
     if (!pt) return;
@@ -456,7 +472,7 @@
       const tw = gsap.to(track, {
         x: () => -dist(), ease: 'none',
         scrollTrigger: {
-          trigger: pin, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
+          trigger: pin, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: true, invalidateOnRefresh: true,
           onUpdate: self => skew(gsap.utils.clamp(-6, 6, self.getVelocity() / -400))
         }
       });
@@ -680,6 +696,7 @@
     initFilter();
     initForms();
     initMega();
+    initFlips();
     initTalk();
     initPopup();
     initReels();
@@ -697,7 +714,6 @@
 
     gsap.registerPlugin(ScrollTrigger);
     if (window.SplitText) gsap.registerPlugin(SplitText);
-    initLenis();
     anchorLinks();
     initPageTransitions();
     initProgress();

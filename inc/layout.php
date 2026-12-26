@@ -16,6 +16,18 @@ function nav_items(): array
  * Dropdown content for the header menu, by nav key.
  * Each link: [href, name, small text, icon, preview image]
  */
+/** Client logos on tiles that turn over one at a time, so a few tiles show every client. */
+function client_flips(int $tiles): string
+{
+    $logos = array_values(array_map(fn($c) => [media_url($c['logo']), $c['name']], array_filter(items('clients'), fn($c) => $c['logo'])));
+    if (!$logos) return '';
+    $html = '<div class="flips" data-logos="' . e(json_encode($logos)) . '">';
+    foreach (array_slice($logos, 0, $tiles) as [$src, $name]) {
+        $html .= '<figure class="flip"><img src="' . e($src) . '" alt="' . e($name) . '" loading="lazy"><figcaption>' . e($name) . '</figcaption></figure>';
+    }
+    return $html . '</div>';
+}
+
 function mega_menus(): array
 {
     $cut = fn(string $t) => mb_strimwidth($t, 0, 58, '…');
@@ -107,10 +119,9 @@ setTimeout(function(){if(!window.__animReady){r.classList.add('no-anim');r.class
 <?php endif; if ($px): ?>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<?= e($px) ?>');fbq('track','PageView');</script>
 <?php endif; ?>
-<script src="<?= url('assets/js/vendor/gsap.min.js') ?>" defer></script>
-<script src="<?= url('assets/js/vendor/ScrollTrigger.min.js') ?>" defer></script>
-<script src="<?= url('assets/js/vendor/SplitText.min.js') ?>" defer></script>
-<script src="<?= url('assets/js/vendor/lenis.min.js') ?>" defer></script>
+<script src="<?= asset('assets/js/vendor/gsap.min.js') ?>" defer></script>
+<script src="<?= asset('assets/js/vendor/ScrollTrigger.min.js') ?>" defer></script>
+<script src="<?= asset('assets/js/vendor/SplitText.min.js') ?>" defer></script>
 <script src="<?= asset('assets/js/main.js') ?>" defer></script>
 <?= $meta['head'] ?? '' ?>
 </head>
@@ -152,13 +163,7 @@ setTimeout(function(){if(!window.__animReady){r.classList.add('no-anim');r.class
             </div></div>
 <?php endforeach; ?>
           </div>
-<?php $logos = array_filter(items('clients'), fn($c) => $c['logo']); if ($logos): ?>
-          <div class="mm-row mm-logos" aria-label="Our clients"><div class="mm-track">
-<?php for ($copy = 0; $copy < 2; $copy++): foreach ($logos as $c): ?>
-            <span<?= $copy ? ' aria-hidden="true"' : '' ?>><img src="<?= e(media_url($c['logo'])) ?>" alt="<?= $copy ? '' : e($c['name']) ?>" loading="lazy"></span>
-<?php endforeach; endfor; ?>
-          </div></div>
-<?php endif; ?>
+          <div class="mm-clients"><?= client_flips(5) ?></div>
 <?php else: ?>
           <ul>
 <?php foreach ($m['links'] as $n => [$href, $name, $text, $ic, $img]): [$path, $hash] = explode('#', $href) + [1 => '']; ?>

@@ -115,4 +115,12 @@ page_hero($current ? $current['label'] : 'Work', 'Our work', $head($current), t(
 
 <?php cta_section('work'); ?>
 
+<?php if ($wall = client_flips(10)): ?>
+<section class="section cl-section">
+  <div class="container">
+    <header class="cl-head"><h2>Brands that trust us</h2><p>Some of the teams we have worked with.</p></header>
+    <?= $wall ?>
+  </div>
+</section>
+<?php endif; ?>
 <?php page_end();
