@@ -1,8 +1,8 @@
 <?php
 /* Software and Android apps for the Work page; covers are in assets/media. Added once by migrate(). */
 return array_map(fn($r) => ['title' => $r[0], 'kind' => $r[1], 'type' => $r[2], 'image' => $r[3], 'summary' => $r[4], 'video' => $r[5]], [
-    ['Order Hub', 'Software', 'software', 'assets/media/soft-order-hub.svg', 'Central order management for several WooCommerce stores, with courier booking.', 'https://orderhub.qvixgroup.com'],
-    ['Edu360 School Management', 'Software', 'software', 'assets/media/soft-edu360.svg', 'School management system with a public website for each school: admission, routines, notices and results.', ''],
+    ['Order Hub', 'Software', 'software', 'assets/media/shot-orderhub.webp', 'Central order management for several WooCommerce stores, with courier booking.', 'https://orderhub.qvixgroup.com'],
+    ['Edu360 School Management', 'Software', 'software', 'assets/media/shot-edu360.webp', 'School management system with a public website for each school: admission, routines, notices and results.', ''],
     ['POS Software', 'Software', 'software', 'assets/media/shot-pos.webp', 'Point of sale for shops: billing, stock, purchases and accounts.', ''],
     ['Prescription Software', 'Software', 'software', 'assets/media/soft-prescription.svg', 'Prescription writing software for doctors and clinics.', ''],
     ['Interior ERP', 'Software', 'software', 'assets/media/shot-interior.webp', 'ERP for an interior firm: quotations, projects, materials, purchases and accounts.', ''],
