@@ -703,7 +703,9 @@
         const dt = Math.min(now - (then || now), 50); then = now;
         if (!box.clientWidth || (menu && !box.closest('.mega-open'))) return;
         if (Math.abs(box.scrollLeft - last) > 2) rest = now + 1500; // someone else moved it
+        const before = box.scrollLeft;
         wrap();
+        pos += box.scrollLeft - before; // carry the loop's jump over, or the drift undoes it
         const busy = reduced || held || now < rest || box.matches(':hover, :focus-within, .dragging');
         if (busy) pos = box.scrollLeft;
         else { pos += dir * pace * dt / 1000; box.scrollLeft = pos; if (Math.abs(box.scrollLeft - pos) > 2) pos = box.scrollLeft; }
